@@ -215,7 +215,7 @@
     nextButton.disabled = currentIndex === pages.length - 1;
     document.title = currentPage.dataset.title + " — Stepic";
     updateSidebar();
-    if (entered && !isLanding && window.matchMedia("(min-width: 1181px)").matches) openSidebar();
+    if (entered && !isLanding && window.matchMedia("(min-width: 1360px)").matches) openSidebar();
     else closeSidebar();
 
     // Vanta's host is display:none on lesson pages. Re-measure only after
@@ -323,9 +323,9 @@
     });
   });
 
-  let desktopSidebarMode = window.matchMedia("(min-width: 1181px)").matches;
+  let desktopSidebarMode = window.matchMedia("(min-width: 1360px)").matches;
   window.addEventListener("resize", () => {
-    const nextDesktopMode = window.matchMedia("(min-width: 1181px)").matches;
+    const nextDesktopMode = window.matchMedia("(min-width: 1360px)").matches;
     if (nextDesktopMode === desktopSidebarMode) return;
     desktopSidebarMode = nextDesktopMode;
     if (!entered || pages[currentIndex]?.id === "page-1-1") return;

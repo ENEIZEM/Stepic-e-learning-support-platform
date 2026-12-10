@@ -3762,30 +3762,14 @@ body.sidebar-open { overflow: auto; }
   scrollbar-gutter: auto;
 }
 
-/* The sidebar occupies the left rail; the article is centered in the remaining
-   symmetric layout area, leaving at least 24px more than the panel width. */
-@media (min-width: 1181px) {
-  /* .page-article.is-active has higher specificity than .page-article. */
-  .page-article.is-active {
-    display: grid;
-    grid-template-columns:
-      minmax(var(--sidebar-content-clearance), 1fr)
-      minmax(0, var(--resource-content-width))
-      minmax(var(--sidebar-content-clearance), 1fr);
-    align-items: start;
-  }
+/* On wide screens reserve a navigation rail on the left AND keep the
+   article's outer gutters equal. A centered content width avoids overlap. */
+@media (min-width: 1360px) {
+  .page-article.is-active { display: block; }
   .page-article > .article,
   .page-article > .article-wide {
-    grid-column: 2;
-    width: 100%;
+    width: min(var(--resource-content-width), calc(100% - 2 * var(--sidebar-content-clearance)));
     max-width: var(--resource-content-width);
-    margin-inline: 0;
-    justify-self: stretch;
-  }
-  .page-article > .article .article-body,
-  .page-article > .article-wide .article-body {
-    width: 100%;
-    max-width: 100%;
     margin-inline: auto;
   }
   .page-footer {
