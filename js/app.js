@@ -215,7 +215,7 @@
     nextButton.disabled = currentIndex === pages.length - 1;
     document.title = currentPage.dataset.title + " — Stepic";
     updateSidebar();
-    if (entered && !isLanding) openSidebar();
+    if (entered && !isLanding && window.matchMedia("(min-width: 1181px)").matches) openSidebar();
     else closeSidebar();
 
     // Vanta's host is display:none on lesson pages. Re-measure only after
@@ -321,6 +321,16 @@
         }
       });
     });
+  });
+
+  let desktopSidebarMode = window.matchMedia("(min-width: 1181px)").matches;
+  window.addEventListener("resize", () => {
+    const nextDesktopMode = window.matchMedia("(min-width: 1181px)").matches;
+    if (nextDesktopMode === desktopSidebarMode) return;
+    desktopSidebarMode = nextDesktopMode;
+    if (!entered || pages[currentIndex]?.id === "page-1-1") return;
+    if (nextDesktopMode) openSidebar();
+    else closeSidebar();
   });
 
   buildHeaderDropdowns();
@@ -1347,6 +1357,507 @@
     });
   });
   taskCards.forEach(card=>card.addEventListener("click",()=>showTaskType(card.dataset.taskType)));
+
+
+  // Page 4.2: local examples of common practical task formats.
+  const exampleTabs = Array.from(document.querySelectorAll("[data-example-tab]"));
+  const examplePanels = Array.from(document.querySelectorAll("[data-example-panel]"));
+  exampleTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const selected = tab.dataset.exampleTab;
+      exampleTabs.forEach((item) => {
+        const active = item === tab;
+        item.classList.toggle("is-active", active);
+        item.setAttribute("aria-selected", String(active));
+        item.tabIndex = active ? 0 : -1;
+      });
+      examplePanels.forEach((panel) => {
+        panel.hidden = panel.dataset.examplePanel !== selected;
+      });
+    });
+  });
+  function setExampleFeedback(element, message, success) {
+    if (!element) return;
+    element.textContent = message;
+    element.classList.toggle("is-success", Boolean(success));
+    element.classList.toggle("is-error", !success);
+  }
+  const exampleTestCheck = document.getElementById("example-test-check");
+  if (exampleTestCheck) {
+    exampleTestCheck.addEventListener("click", () => {
+      const selected = document.querySelector('input[name="example-test"]:checked');
+      if (!selected) {
+        setExampleFeedback(document.getElementById("example-test-feedback"), "Сначала выбери один из вариантов.", false);
+        return;
+      }
+      const correct = selected.value === "lesson";
+      setExampleFeedback(
+        document.getElementById("example-test-feedback"),
+        correct ? "Верно. Урок объединяет шаги по одной теме." : "Пока неверно. Курс состоит из модулей, модуль — из уроков, урок — из шагов.",
+        correct
+      );
+    });
+  }
+  const exampleNumericCheck = document.getElementById("example-numeric-check");
+  if (exampleNumericCheck) {
+    exampleNumericCheck.addEventListener("click", () => {
+      const input = document.getElementById("example-numeric-answer");
+      const value = Number(String(input.value).trim().replace(",", "."));
+      if (!input.value.trim() || !Number.isFinite(value)) {
+        setExampleFeedback(document.getElementById("example-numeric-feedback"), "Введи числовое значение, например 21.", false);
+        return;
+      }
+      const correct = Math.abs(value - 21) <= 0.01;
+      setExampleFeedback(
+        document.getElementById("example-numeric-feedback"),
+        correct ? "Правильно: (12 + 18 + 33) / 3 = 21." : "Ответ пока не совпадает. Сложи три числа и раздели сумму на 3.",
+        correct
+      );
+    });
+  }
+  const exampleMatchCheck = document.getElementById("example-match-check");
+  if (exampleMatchCheck) {
+    exampleMatchCheck.addEventListener("click", () => {
+      const values = [
+        document.getElementById("example-match-course")?.value,
+        document.getElementById("example-match-lesson")?.value,
+        document.getElementById("example-match-step")?.value
+      ];
+      if (values.some((value) => !value)) {
+        setExampleFeedback(document.getElementById("example-match-feedback"), "Выбери определение для каждого элемента.", false);
+        return;
+      }
+      const correct = values[0] === "lessons" && values[1] === "steps" && values[2] === "materials";
+      setExampleFeedback(
+        document.getElementById("example-match-feedback"),
+        correct ? "Все пары верны. Это базовая иерархия курса на Stepik." : "Есть несовпадения. Вспомни последовательность: курс → модуль → урок → шаг.",
+        correct
+      );
+    });
+  }
+  const exampleCodeCheck = document.getElementById("example-code-check");
+  if (exampleCodeCheck) {
+    exampleCodeCheck.addEventListener("click", () => {
+      const source = document.getElementById("example-code-answer")?.value || "";
+      const normalized = source.replace(/\\s+/g, "").toLowerCase();
+      const hasFunction = /defsquare\\([a-z_]\\w*\\):/.test(normalized);
+      const hasReturn = /return[a-z_]\\w*\\*[a-z_]\\w*/.test(normalized);
+      const correct = hasFunction && hasReturn;
+      setExampleFeedback(
+        document.getElementById("example-code-feedback"),
+        correct ? "Структура записи подходит для учебного примера. В этой демонстрации код не запускается." : "Проверь объявление функции и выражение return с умножением аргумента на самого себя.",
+        correct
+      );
+    });
+  }
+
+  // Page 5.2: local course outline builder with parent-level and step-count validation.
+  const builderRootName = document.getElementById("builder-course-name");
+  const builderItemType = document.getElementById("builder-item-type");
+  const builderParent = document.getElementById("builder-parent");
+  const builderItemTitle = document.getElementById("builder-item-title");
+  const builderForm = document.getElementById("builder-add-form");
+  const builderAddButton = document.getElementById("builder-add-button");
+  const builderMessage = document.getElementById("builder-message");
+  const builderTree = document.getElementById("builder-tree");
+  const builderCounters = document.getElementById("builder-counters");
+  const builderCourseCaption = document.getElementById("builder-course-caption");
+  const builderCompletion = document.getElementById("builder-completion-note");
+  let builderItems = [];
+  let builderIdCounter = 1;
+  const builderTypeNames = { module: "Модуль", lesson: "Урок", step: "Шаг" };
+  function setBuilderMessage(message, success) {
+    if (!builderMessage) return;
+    builderMessage.textContent = message;
+    builderMessage.classList.toggle("is-success", Boolean(success));
+    builderMessage.classList.toggle("is-error", !success);
+  }
+  function updateBuilderParents() {
+    if (!builderItemType || !builderParent) return;
+    const type = builderItemType.value;
+    const previous = builderParent.value;
+    const options = [];
+    if (type === "module") {
+      options.push({ value: "course", label: "Курс «" + ((builderRootName?.value || "Без названия").trim()) + "»" });
+    } else if (type === "lesson") {
+      builderItems.filter((item) => item.type === "module").forEach((item) => {
+        options.push({ value: item.id, label: item.title });
+      });
+    } else if (type === "step") {
+      builderItems.filter((item) => item.type === "lesson").forEach((item) => {
+        const module = builderItems.find((candidate) => candidate.id === item.parentId);
+        options.push({ value: item.id, label: (module ? module.title + " / " : "") + item.title });
+      });
+    }
+    builderParent.replaceChildren();
+    options.forEach((entry) => {
+      const option = document.createElement("option");
+      option.value = entry.value;
+      option.textContent = entry.label;
+      builderParent.appendChild(option);
+    });
+    if (options.some((entry) => entry.value === previous)) builderParent.value = previous;
+    builderParent.disabled = options.length === 0;
+    if (builderAddButton) builderAddButton.disabled = options.length === 0;
+    if (options.length === 0 && type === "lesson") {
+      builderParent.innerHTML = '<option value="">Сначала добавь модуль</option>';
+    } else if (options.length === 0 && type === "step") {
+      builderParent.innerHTML = '<option value="">Сначала добавь урок</option>';
+    }
+  }
+  function builderChildren(parentId) {
+    return builderItems.filter((item) => item.parentId === parentId);
+  }
+  function createBuilderBranch(parentId) {
+    const children = builderChildren(parentId);
+    if (!children.length) return null;
+    const list = document.createElement("ul");
+    list.className = "builder-tree-list";
+    children.forEach((item) => {
+      const row = document.createElement("li");
+      row.className = "builder-tree-node";
+      const head = document.createElement("div");
+      head.className = "builder-tree-row";
+      const badge = document.createElement("span");
+      badge.className = "builder-tree-type";
+      badge.textContent = builderTypeNames[item.type];
+      const title = document.createElement("strong");
+      title.textContent = item.title;
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "builder-tree-remove";
+      remove.dataset.builderRemove = item.id;
+      remove.setAttribute("aria-label", "Удалить: " + item.title);
+      remove.textContent = "×";
+      head.append(badge, title, remove);
+      row.appendChild(head);
+      const nested = createBuilderBranch(item.id);
+      if (nested) row.appendChild(nested);
+      list.appendChild(row);
+    });
+    return list;
+  }
+  function renderBuilder() {
+    if (!builderTree || !builderRootName) return;
+    const courseName = builderRootName.value.trim() || "Без названия";
+    builderCourseCaption.textContent = courseName;
+    builderTree.replaceChildren();
+    const root = document.createElement("div");
+    root.className = "builder-tree-root";
+    const rootHeading = document.createElement("div");
+    rootHeading.className = "builder-tree-root-heading";
+    const rootBadge = document.createElement("span");
+    rootBadge.textContent = "Курс";
+    const rootTitle = document.createElement("strong");
+    rootTitle.textContent = courseName;
+    rootHeading.append(rootBadge, rootTitle);
+    root.appendChild(rootHeading);
+    const branch = createBuilderBranch("course");
+    if (branch) root.appendChild(branch);
+    else {
+      const empty = document.createElement("p");
+      empty.className = "builder-tree-empty";
+      empty.textContent = "Пока нет модулей. Добавь первый модуль, чтобы начать собирать структуру.";
+      root.appendChild(empty);
+    }
+    builderTree.appendChild(root);
+    const counts = {
+      module: builderItems.filter((item) => item.type === "module").length,
+      lesson: builderItems.filter((item) => item.type === "lesson").length,
+      step: builderItems.filter((item) => item.type === "step").length
+    };
+    builderCounters.textContent = counts.module + " модулей · " + counts.lesson + " уроков · " + counts.step + " шагов";
+    const ready = counts.module > 0 && counts.lesson > 0 && counts.step > 0;
+    builderCompletion.textContent = ready
+      ? "Основные уровни структуры созданы. Убедись, что названия модулей и уроков отражают учебную логику курса."
+      : "Чтобы завершить задание, добавь хотя бы один модуль, урок и шаг. Каждый элемент должен находиться на правильном уровне.";
+    updateBuilderParents();
+  }
+  function removeBuilderItem(itemId) {
+    const idsToRemove = new Set([itemId]);
+    let changed = true;
+    while (changed) {
+      changed = false;
+      builderItems.forEach((item) => {
+        if (idsToRemove.has(item.parentId) && !idsToRemove.has(item.id)) {
+          idsToRemove.add(item.id);
+          changed = true;
+        }
+      });
+    }
+    builderItems = builderItems.filter((item) => !idsToRemove.has(item.id));
+    renderBuilder();
+    setBuilderMessage("Элемент и все его вложенные элементы удалены.", true);
+  }
+  if (builderItemType) builderItemType.addEventListener("change", updateBuilderParents);
+  if (builderRootName) {
+    builderRootName.addEventListener("input", () => {
+      renderBuilder();
+    });
+  }
+  if (builderForm) {
+    builderForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const type = builderItemType.value;
+      const title = builderItemTitle.value.trim();
+      const parentId = type === "module" ? "course" : builderParent.value;
+      if (!title) {
+        setBuilderMessage("Введи название нового элемента.", false);
+        builderItemTitle.focus();
+        return;
+      }
+      if (!parentId) {
+        setBuilderMessage(type === "lesson" ? "Сначала создай модуль." : "Сначала создай урок внутри модуля.", false);
+        return;
+      }
+      if (type === "step" && builderChildren(parentId).filter((item) => item.type === "step").length >= 16) {
+        setBuilderMessage("В одном уроке может быть не более 16 шагов. Выбери другой урок или создай новый.", false);
+        return;
+      }
+      builderItems.push({ id: "builder-" + builderIdCounter++, type, title, parentId });
+      builderItemTitle.value = "";
+      renderBuilder();
+      setBuilderMessage(builderTypeNames[type] + " «" + title + "» добавлен.", true);
+      builderItemTitle.focus();
+    });
+  }
+  if (builderTree) {
+    builderTree.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-builder-remove]");
+      if (button) removeBuilderItem(button.dataset.builderRemove);
+    });
+  }
+  const builderLoadExample = document.getElementById("builder-load-example");
+  if (builderLoadExample) {
+    builderLoadExample.addEventListener("click", () => {
+      builderItems = [
+        { id: "builder-" + builderIdCounter++, type: "module", title: "Знакомство с Python", parentId: "course" },
+        { id: "builder-" + builderIdCounter++, type: "lesson", title: "Установка и первая программа", parentId: "builder-" + (builderIdCounter - 1) },
+        { id: "builder-" + builderIdCounter++, type: "step", title: "Теория: что такое Python", parentId: "builder-" + (builderIdCounter - 1) },
+        { id: "builder-" + builderIdCounter++, type: "step", title: "Практика: функция print()", parentId: "builder-" + (builderIdCounter - 2) },
+        { id: "builder-" + builderIdCounter++, type: "module", title: "Переменные и ввод данных", parentId: "course" },
+        { id: "builder-" + builderIdCounter++, type: "lesson", title: "Переменные и типы данных", parentId: "builder-" + (builderIdCounter - 1) },
+        { id: "builder-" + builderIdCounter++, type: "step", title: "Теория: переменные", parentId: "builder-" + (builderIdCounter - 1) },
+        { id: "builder-" + builderIdCounter++, type: "step", title: "Тест: выбор типа данных", parentId: "builder-" + (builderIdCounter - 2) }
+      ];
+      renderBuilder();
+      setBuilderMessage("Пример структуры добавлен. Его можно изменять и дополнять.", true);
+    });
+  }
+  const builderReset = document.getElementById("builder-reset");
+  if (builderReset) {
+    builderReset.addEventListener("click", () => {
+      builderItems = [];
+      renderBuilder();
+      setBuilderMessage("Структура очищена. Начни с добавления модуля.", true);
+    });
+  }
+  if (builderTree) renderBuilder();
+
+  // Page 5.3: a separate final quiz covering the topics of the resource.
+  const finalQuestions = [
+    {
+      topic: "Основы Stepik",
+      prompt: "Как точнее всего описать Stepik?",
+      options: ["Только видеохостинг для лекций", "Образовательная платформа и конструктор онлайн-курсов", "Операционная система для учебных компьютеров", "Сервис только для хранения документов"],
+      correct: 1,
+      explanation: "Stepik объединяет учебные материалы, практические задания и инструменты для авторов онлайн-курсов."
+    },
+    {
+      topic: "Структура курса",
+      prompt: "Какая последовательность отражает иерархию содержания курса на Stepik?",
+      options: ["Урок → курс → шаг → модуль", "Шаг → урок → модуль → курс", "Курс → модуль → урок → шаг", "Модуль → шаг → курс → урок"],
+      correct: 2,
+      explanation: "Курс состоит из модулей, модули объединяют уроки, а уроки состоят из шагов."
+    },
+    {
+      topic: "Структура курса",
+      prompt: "Какое утверждение о шагах урока соответствует справке Stepik?",
+      options: ["В одном уроке может быть до 16 шагов", "В уроке обязательно ровно 16 шагов", "Шаги могут находиться только в последнем модуле", "В одном уроке разрешён только один шаг"],
+      correct: 0,
+      explanation: "В справке Stepik указано ограничение до 16 шагов в одном уроке."
+    },
+    {
+      topic: "Типы заданий",
+      prompt: "Какой формат подходит, когда нужно связать термины и определения из двух списков?",
+      options: ["Численная задача", "Сопоставление", "Свободный ответ", "External Grader"],
+      correct: 1,
+      explanation: "В задаче на сопоставление учащийся устанавливает пары между элементами двух списков."
+    },
+    {
+      topic: "Типы заданий",
+      prompt: "Для какого формата характерен ввод числа с допустимой погрешностью?",
+      options: ["Сортировка", "Тест", "Численная задача", "Задача Парсона"],
+      correct: 2,
+      explanation: "Численная задача сравнивает введённое значение с эталоном с учётом настройки допустимого отклонения."
+    },
+    {
+      topic: "Проверка работ",
+      prompt: "Что отличает свободный ответ от обычного теста с выбором варианта?",
+      options: ["Учащийся выбирает одну из кнопок", "Система всегда запускает код", "Ответ состоит из развёрнутого текста и не сверяется с единственной эталонной строкой", "Условие автоматически меняет числа"],
+      correct: 2,
+      explanation: "Свободный ответ предназначен для развёрнутого текста и не проверяется простым сравнением с одним заранее заданным вариантом."
+    },
+    {
+      topic: "API",
+      prompt: "В каком формате Stepik API обычно возвращает структурированные данные согласно документации проекта?",
+      options: ["Только PDF", "JSON", "Только изображения", "Таблицы Excel"],
+      correct: 1,
+      explanation: "Репозиторий Stepik-API описывает REST API, использующий формат JSON."
+    },
+    {
+      topic: "Авторизация",
+      prompt: "Для чего используется OAuth 2.0 при интеграции с Stepik?",
+      options: ["Для сжатия изображений", "Для безопасного делегирования доступа с помощью токена", "Для изменения CSS темы", "Для хранения видеофайлов"],
+      correct: 1,
+      explanation: "OAuth 2.0 позволяет приложению получать ограниченный доступ без передачи ему пароля пользователя."
+    },
+    {
+      topic: "Аналитика",
+      prompt: "Как следует воспринимать цифры на демонстрационной панели аналитики этого ресурса?",
+      options: ["Как реальные показатели аккаунта", "Как актуальную статистику всех курсов Stepik", "Как синтетические учебные данные", "Как прогноз продаж платформы"],
+      correct: 2,
+      explanation: "Показатели созданы специально для демонстрации интерфейса и не поступают с реальной платформы."
+    },
+    {
+      topic: "Ограничения демонстрации",
+      prompt: "Что происходит при работе с API Explorer в этом учебном ресурсе?",
+      options: ["Выполняются запросы с реальным токеном пользователя", "Показывается иллюстративный JSON-ответ без вызова Stepik API", "Создаётся новый курс", "Данные автоматически записываются в профиль"],
+      correct: 1,
+      explanation: "API Explorer — локальный демонстрационный макет. Он не авторизуется в Stepik и не отправляет сетевые запросы."
+    }
+  ];
+  const finalQuizStage = document.getElementById("final-quiz-stage");
+  const finalQuizResult = document.getElementById("final-quiz-result");
+  const finalQuizCount = document.getElementById("final-quiz-count");
+  const finalQuizScore = document.getElementById("final-quiz-score");
+  const finalQuizProgress = document.getElementById("final-quiz-progress");
+  const finalQuizProgressFill = document.getElementById("final-quiz-progress-fill");
+  const finalQuizTopic = document.getElementById("final-quiz-topic");
+  const finalQuizPrompt = document.getElementById("final-quiz-heading");
+  const finalQuizOptions = document.getElementById("final-quiz-options");
+  const finalQuizFeedback = document.getElementById("final-quiz-feedback");
+  const finalQuizAction = document.getElementById("final-quiz-action");
+  let finalQuizIndex = 0;
+  let finalQuizPoints = 0;
+  let finalQuizSelection = -1;
+  let finalQuizAnswered = false;
+  function renderFinalQuestion() {
+    const question = finalQuestions[finalQuizIndex];
+    finalQuizCount.textContent = "Вопрос " + (finalQuizIndex + 1) + " из " + finalQuestions.length;
+    finalQuizScore.textContent = "Верных ответов: " + finalQuizPoints;
+    finalQuizTopic.textContent = question.topic;
+    finalQuizPrompt.textContent = question.prompt;
+    finalQuizOptions.replaceChildren();
+    question.options.forEach((optionText,index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "final-quiz-option";
+      button.dataset.finalChoice = String(index);
+      button.textContent = optionText;
+      button.setAttribute("aria-pressed","false");
+      finalQuizOptions.appendChild(button);
+    });
+    finalQuizFeedback.textContent = "Выбери вариант ответа.";
+    finalQuizFeedback.className = "final-quiz-feedback";
+    finalQuizAction.disabled = true;
+    finalQuizAction.textContent = "Проверить ответ";
+    finalQuizSelection = -1;
+    finalQuizAnswered = false;
+    finalQuizProgressFill.style.width = (finalQuizIndex / finalQuestions.length * 100) + "%";
+    finalQuizProgress.setAttribute("aria-valuenow",String(finalQuizIndex));
+  }
+  function showFinalQuizResult() {
+    finalQuizStage.hidden = true;
+    finalQuizResult.hidden = false;
+    const score = finalQuizPoints + " / " + finalQuestions.length;
+    document.getElementById("final-quiz-result-score").textContent = score;
+    const title = document.getElementById("final-quiz-result-title");
+    const copy = document.getElementById("final-quiz-result-copy");
+    if (finalQuizPoints >= 9) {
+      title.textContent = "Отличный результат";
+      copy.textContent = "Ты уверенно ориентируешься в основных понятиях и демонстрационных возможностях ресурса.";
+    } else if (finalQuizPoints >= 6) {
+      title.textContent = "Хорошая работа";
+      copy.textContent = "Основные принципы понятны. Повтори вопросы с ошибками и загляни в словарь терминов.";
+    } else {
+      title.textContent = "Есть что повторить";
+      copy.textContent = "Вернись к разделам о структуре курса, типах заданий и интеграциях, затем попробуй ещё раз.";
+    }
+  }
+  if (finalQuizOptions) {
+    finalQuizOptions.addEventListener("click", (event) => {
+      const choice = event.target.closest("[data-final-choice]");
+      if (!choice || finalQuizAnswered) return;
+      finalQuizSelection = Number(choice.dataset.finalChoice);
+      finalQuizOptions.querySelectorAll("[data-final-choice]").forEach((button) => {
+        const active = button === choice;
+        button.classList.toggle("is-selected",active);
+        button.setAttribute("aria-pressed",String(active));
+      });
+      finalQuizAction.disabled = false;
+    });
+  }
+  if (finalQuizAction) {
+    finalQuizAction.addEventListener("click", () => {
+      if (!finalQuizAnswered) {
+        if (finalQuizSelection < 0) return;
+        const question = finalQuestions[finalQuizIndex];
+        const correct = finalQuizSelection === question.correct;
+        if (correct) finalQuizPoints += 1;
+        finalQuizAnswered = true;
+        finalQuizOptions.querySelectorAll("[data-final-choice]").forEach((button) => {
+          const index = Number(button.dataset.finalChoice);
+          button.disabled = true;
+          if (index === question.correct) button.classList.add("is-correct");
+          else if (index === finalQuizSelection) button.classList.add("is-incorrect");
+        });
+        finalQuizScore.textContent = "Верных ответов: " + finalQuizPoints;
+        finalQuizFeedback.textContent = (correct ? "Верно. " : "Не совсем. ") + question.explanation;
+        finalQuizFeedback.classList.add(correct ? "is-success" : "is-error");
+        finalQuizAction.textContent = finalQuizIndex === finalQuestions.length - 1 ? "Показать результат" : "Следующий вопрос";
+        finalQuizProgressFill.style.width = ((finalQuizIndex + 1) / finalQuestions.length * 100) + "%";
+        finalQuizProgress.setAttribute("aria-valuenow",String(finalQuizIndex + 1));
+      } else if (finalQuizIndex === finalQuestions.length - 1) {
+        showFinalQuizResult();
+      } else {
+        finalQuizIndex += 1;
+        renderFinalQuestion();
+      }
+    });
+  }
+  const finalQuizRestart = document.getElementById("final-quiz-restart");
+  if (finalQuizRestart) {
+    finalQuizRestart.addEventListener("click", () => {
+      finalQuizIndex = 0;
+      finalQuizPoints = 0;
+      finalQuizResult.hidden = true;
+      finalQuizStage.hidden = false;
+      renderFinalQuestion();
+    });
+  }
+  if (finalQuizOptions) renderFinalQuestion();
+
+  // Page 6.1: client-side search in the terminology glossary.
+  const glossarySearch = document.getElementById("glossary-search");
+  const glossaryEntries = Array.from(document.querySelectorAll("[data-glossary-term]"));
+  const glossaryCount = document.getElementById("glossary-count");
+  const glossaryEmpty = document.getElementById("glossary-empty");
+  if (glossarySearch) {
+    const updateGlossary = () => {
+      const query = glossarySearch.value.trim().toLocaleLowerCase("ru");
+      let visible = 0;
+      glossaryEntries.forEach((entry) => {
+        const matches = !query || entry.textContent.toLocaleLowerCase("ru").includes(query);
+        entry.hidden = !matches;
+        if (matches) visible += 1;
+      });
+      glossaryCount.textContent = "Показано " + visible + " из " + glossaryEntries.length + " терминов";
+      glossaryEmpty.hidden = visible > 0;
+    };
+    glossarySearch.addEventListener("input", updateGlossary);
+    updateGlossary();
+  }
 
   renderQuestion();
   renderPage(getHashPage());

@@ -847,10 +847,153 @@ Accept: application/json</code></pre><p>В справке Stepik описан si
           </div>
         </article>
       </section>
+      
       <section class="page page-article" id="page-4-2" data-section="4" data-title="Демонстрация примеров заданий" aria-labelledby="title-4-2">
-        <article class="article">
-          <div class="article-heading"><p class="section-kicker"><span class="section-label">Задания</span></p><h1 id="title-4-2">Демонстрация примеров заданий</h1></div>
-          <p class="placeholder">Материал будет добавлен на следующем этапе разработки.</p>
+        <article class="article article-wide">
+          <div class="article-heading">
+            <p class="section-kicker"><span class="section-label">Задания</span></p>
+            <h1 id="title-4-2">Демонстрация примеров заданий</h1>
+            <p class="article-lead">Один учебный результат можно проверить разными способами. Здесь собраны четыре небольших примера: выбери формат, выполни задание и посмотри, как устроена обратная связь.</p>
+          </div>
+          <div class="article-body task-examples-content">
+            <div class="task-examples-summary">
+              <article><span>01</span><strong>Выбор ответа</strong><p>Проверка знания и понимания понятий.</p></article>
+              <article><span>02</span><strong>Численный ввод</strong><p>Проверка результата вычисления с допустимым отклонением.</p></article>
+              <article><span>03</span><strong>Сопоставление</strong><p>Проверка связей между понятиями.</p></article>
+              <article><span>04</span><strong>Код</strong><p>Проверка практического навыка программирования.</p></article>
+            </div>
+
+            <section class="content-section">
+              <div class="task-demo-heading">
+                <div>
+                  <h2>Попробуй разные форматы</h2>
+                  <p class="section-intro">Переключай примеры. Все ответы проверяются локально в браузере и никуда не отправляются.</p>
+                </div>
+                <span class="source-tag">Учебные макеты</span>
+              </div>
+
+              <div class="task-demo-lab" id="task-demo-lab">
+                <div class="task-demo-tabs" role="tablist" aria-label="Примеры практических заданий">
+                  <button type="button" class="is-active" data-example-tab="test" role="tab" aria-selected="true" aria-controls="task-demo-test">Тест</button>
+                  <button type="button" data-example-tab="numeric" role="tab" aria-selected="false" aria-controls="task-demo-numeric">Численный ответ</button>
+                  <button type="button" data-example-tab="matching" role="tab" aria-selected="false" aria-controls="task-demo-matching">Сопоставление</button>
+                  <button type="button" data-example-tab="code" role="tab" aria-selected="false" aria-controls="task-demo-code">Программирование</button>
+                </div>
+
+                <section class="task-demo-panel" id="task-demo-test" data-example-panel="test" role="tabpanel">
+                  <div class="task-demo-copy">
+                    <p class="task-demo-kicker">Формат 01 · Тест</p>
+                    <h3>Какой элемент содержит отдельные учебные материалы и задания по одной теме?</h3>
+                    <p>Выбери один вариант. В реальном тесте автор заранее задаёт правильный ответ и может добавить пояснение.</p>
+                  </div>
+                  <div class="task-demo-workspace">
+                    <fieldset class="task-demo-options">
+                      <legend>Варианты ответа</legend>
+                      <label><input type="radio" name="example-test" value="course"><span>Курс</span></label>
+                      <label><input type="radio" name="example-test" value="module"><span>Модуль</span></label>
+                      <label><input type="radio" name="example-test" value="lesson"><span>Урок</span></label>
+                      <label><input type="radio" name="example-test" value="step"><span>Шаг</span></label>
+                    </fieldset>
+                    <button class="demo-action-button" id="example-test-check" type="button">Проверить ответ</button>
+                    <p class="task-demo-feedback" id="example-test-feedback" role="status" aria-live="polite">Выбери один вариант и нажми «Проверить ответ».</p>
+                  </div>
+                </section>
+
+                <section class="task-demo-panel" id="task-demo-numeric" data-example-panel="numeric" role="tabpanel" hidden>
+                  <div class="task-demo-copy">
+                    <p class="task-demo-kicker">Формат 02 · Численная задача</p>
+                    <h3>Вычисли среднее арифметическое чисел 12, 18 и 33.</h3>
+                    <p>В численных заданиях автор может разрешить небольшую погрешность. В этом примере принимается значение 21 с отклонением не более 0,01.</p>
+                  </div>
+                  <div class="task-demo-workspace">
+                    <label class="task-demo-input-label" for="example-numeric-answer">Твой ответ</label>
+                    <div class="task-demo-input-row">
+                      <input id="example-numeric-answer" type="text" inputmode="decimal" autocomplete="off" placeholder="Например, 21">
+                      <button class="demo-action-button" id="example-numeric-check" type="button">Проверить</button>
+                    </div>
+                    <p class="task-demo-feedback" id="example-numeric-feedback" role="status" aria-live="polite">Можно вводить десятичную дробь через точку или запятую.</p>
+                  </div>
+                </section>
+
+                <section class="task-demo-panel" id="task-demo-matching" data-example-panel="matching" role="tabpanel" hidden>
+                  <div class="task-demo-copy">
+                    <p class="task-demo-kicker">Формат 03 · Сопоставление</p>
+                    <h3>Соедини каждый элемент структуры курса с его содержанием.</h3>
+                    <p>В настоящем задании учащийся устанавливает пары между двумя списками. Здесь пары выбираются из выпадающих списков.</p>
+                  </div>
+                  <div class="task-demo-workspace">
+                    <div class="task-demo-match-list">
+                      <label>Курс
+                        <select id="example-match-course">
+                          <option value="">Выбери определение</option>
+                          <option value="platform">Образовательная платформа</option>
+                          <option value="lessons">Набор модулей по общей теме</option>
+                          <option value="steps">Набор шагов по одной теме</option>
+                          <option value="materials">Учебный материал или задание</option>
+                        </select>
+                      </label>
+                      <label>Урок
+                        <select id="example-match-lesson">
+                          <option value="">Выбери определение</option>
+                          <option value="platform">Образовательная платформа</option>
+                          <option value="lessons">Набор модулей по общей теме</option>
+                          <option value="steps">Набор шагов по одной теме</option>
+                          <option value="materials">Учебный материал или задание</option>
+                        </select>
+                      </label>
+                      <label>Шаг
+                        <select id="example-match-step">
+                          <option value="">Выбери определение</option>
+                          <option value="platform">Образовательная платформа</option>
+                          <option value="lessons">Набор модулей по общей теме</option>
+                          <option value="steps">Набор шагов по одной теме</option>
+                          <option value="materials">Учебный материал или задание</option>
+                        </select>
+                      </label>
+                    </div>
+                    <button class="demo-action-button" id="example-match-check" type="button">Проверить пары</button>
+                    <p class="task-demo-feedback" id="example-match-feedback" role="status" aria-live="polite">Заполни все три соответствия.</p>
+                  </div>
+                </section>
+
+                <section class="task-demo-panel" id="task-demo-code" data-example-panel="code" role="tabpanel" hidden>
+                  <div class="task-demo-copy">
+                    <p class="task-demo-kicker">Формат 04 · Программирование</p>
+                    <h3>Напиши функцию <code>square(n)</code>, которая возвращает квадрат числа.</h3>
+                    <p>В настоящей задаче на программирование решение запускается и проверяется на тестовых данных. В этом безопасном макете код не исполняется: проверяется только наличие требуемой структуры.</p>
+                  </div>
+                  <div class="task-demo-workspace">
+                    <label class="task-demo-input-label" for="example-code-answer">Текст решения на Python</label>
+                    <textarea id="example-code-answer" rows="5" spellcheck="false" placeholder="def square(n):&#10;    return n * n"></textarea>
+                    <button class="demo-action-button" id="example-code-check" type="button">Проверить запись</button>
+                    <p class="task-demo-feedback" id="example-code-feedback" role="status" aria-live="polite">Попробуй самостоятельно набрать функцию.</p>
+                  </div>
+                </section>
+              </div>
+            </section>
+
+            <section class="content-section">
+              <h2>Какой формат выбрать автору курса</h2>
+              <div class="task-demo-guidance">
+                <article><strong>Проверить понимание</strong><p>Используй тест или сопоставление, когда ответ можно однозначно определить по ключу.</p></article>
+                <article><strong>Проверить вычисление</strong><p>Подойдёт численный ответ, если важен результат, а не оформление решения.</p></article>
+                <article><strong>Проверить навык</strong><p>Для программирования нужны условия, тестовые данные и понятные сообщения об ошибках.</p></article>
+              </div>
+              <div class="info-note">
+                <strong>Обрати внимание.</strong>
+                <span>Это демонстрационные реализации, а не точные копии внутреннего механизма Stepik. Реальные типы заданий, параметры и способы проверки описаны в официальной справке.</span>
+              </div>
+            </section>
+
+            <div class="source-block">
+              <strong>Материалы для изучения</strong>
+              <ul>
+                <li><a href="https://help.stepik.org/article/54741" target="_blank" rel="noopener noreferrer">Виды практических задач на Stepik</a>.</li>
+                <li><a href="https://help.stepik.org/article/54796" target="_blank" rel="noopener noreferrer">Практические задания и обратная связь</a>.</li>
+                <li><a href="https://help.stepik.org/article/54798" target="_blank" rel="noopener noreferrer">Дополнительные опции при создании заданий</a>.</li>
+              </ul>
+            </div>
+          </div>
         </article>
       </section>
 
@@ -890,37 +1033,361 @@ Accept: application/json</code></pre><p>В справке Stepik описан si
           <p class="privacy-note">Ответы обрабатываются в браузере и не отправляются на сервер.</p>
         </article>
       </section>
+      
       <section class="page page-article" id="page-5-2" data-section="5" data-title="Собери структуру курса" aria-labelledby="title-5-2">
-        <article class="article">
-          <div class="article-heading"><p class="section-kicker"><span class="section-label">Практика и самопроверка</span></p><h1 id="title-5-2">Собери структуру курса</h1></div>
-          <p class="placeholder">Материал будет добавлен на следующем этапе разработки.</p>
-        </article>
-      </section>
-      <section class="page page-article" id="page-5-3" data-section="5" data-title="Итоговый тест" aria-labelledby="title-5-3">
-        <article class="article">
-          <div class="article-heading"><p class="section-kicker"><span class="section-label">Практика и самопроверка</span></p><h1 id="title-5-3">Итоговый тест</h1></div>
-          <p class="placeholder">Материал будет добавлен на следующем этапе разработки.</p>
+        <article class="article article-wide">
+          <div class="article-heading">
+            <p class="section-kicker"><span class="section-label">Практика и самопроверка</span></p>
+            <h1 id="title-5-2">Собери структуру курса</h1>
+            <p class="article-lead">Попробуй себя в роли автора курса. Добавь модули, уроки и шаги, соблюдая иерархию Stepik: курс → модуль → урок → шаг.</p>
+          </div>
+          <div class="article-body structure-builder-content">
+            <section class="content-section">
+              <h2>Задание</h2>
+              <p>Создай каркас учебного курса «Основы Python». Сначала добавь хотя бы один модуль, затем урок внутри него и один или несколько шагов в урок. Для одного урока можно создать не более 16 шагов.</p>
+              <div class="builder-rule-strip">
+                <div><span>01</span><strong>Курс</strong><small>Общая тема</small></div>
+                <b aria-hidden="true">→</b>
+                <div><span>02</span><strong>Модуль</strong><small>Часть программы</small></div>
+                <b aria-hidden="true">→</b>
+                <div><span>03</span><strong>Урок</strong><small>Одна тема</small></div>
+                <b aria-hidden="true">→</b>
+                <div><span>04</span><strong>Шаг</strong><small>Теория или практика</small></div>
+              </div>
+            </section>
+
+            <section class="course-builder-activity" id="course-structure-builder" aria-labelledby="builder-activity-title">
+              <div class="course-builder-head">
+                <div>
+                  <p class="task-demo-kicker">Интерактивный конструктор</p>
+                  <h2 id="builder-activity-title">Редактор содержания</h2>
+                  <p>Собранная структура существует только в этой вкладке браузера.</p>
+                </div>
+                <span class="builder-local-badge">Локальная демонстрация</span>
+              </div>
+              <label class="builder-course-name-label" for="builder-course-name">Название курса
+                <input id="builder-course-name" type="text" maxlength="80" value="Основы Python">
+              </label>
+
+              <form class="builder-add-form" id="builder-add-form">
+                <div class="builder-fields">
+                  <label for="builder-item-type">Что добавляем?
+                    <select id="builder-item-type">
+                      <option value="module">Модуль</option>
+                      <option value="lesson">Урок</option>
+                      <option value="step">Шаг</option>
+                    </select>
+                  </label>
+                  <label for="builder-parent">Куда добавить?
+                    <select id="builder-parent"></select>
+                  </label>
+                  <label for="builder-item-title">Название элемента
+                    <input id="builder-item-title" type="text" maxlength="90" placeholder="Например, Введение в Python" required>
+                  </label>
+                </div>
+                <div class="builder-form-actions">
+                  <button class="demo-action-button" type="submit" id="builder-add-button">Добавить элемент</button>
+                  <button class="builder-utility-button" type="button" id="builder-load-example">Загрузить пример</button>
+                  <button class="builder-utility-button" type="button" id="builder-reset">Очистить</button>
+                </div>
+                <p class="builder-activity-feedback" id="builder-message" role="status" aria-live="polite">Начни с первого модуля курса.</p>
+              </form>
+
+              <div class="builder-outline-panel">
+                <div class="builder-outline-heading">
+                  <div><h3>Структура курса</h3><span id="builder-course-caption">Основы Python</span></div>
+                  <div class="builder-counters" id="builder-counters" aria-live="polite">0 модулей · 0 уроков · 0 шагов</div>
+                </div>
+                <div class="builder-tree" id="builder-tree" aria-live="polite">
+                  <div class="builder-tree-root"><strong>Основы Python</strong><p>Пока нет модулей. Добавь первый элемент, чтобы начать.</p></div>
+                </div>
+              </div>
+              <p class="builder-completion-note" id="builder-completion-note">Чтобы завершить задание, добавь модуль, урок и шаг. Проверь, что каждый элемент находится на правильном уровне.</p>
+            </section>
+
+            <section class="content-section">
+              <h2>Контрольный список автора</h2>
+              <div class="builder-check-grid">
+                <article><span>01</span><strong>Логичная последовательность</strong><p>Модули должны вести учащегося от вводных тем к более сложным.</p></article>
+                <article><span>02</span><strong>Один урок — одна тема</strong><p>Материал урока должен объединяться общей учебной задачей.</p></article>
+                <article><span>03</span><strong>Чередование шагов</strong><p>Сочетай объяснение, примеры и практические задания.</p></article>
+                <article><span>04</span><strong>Проверка объёма</strong><p>Следи, чтобы урок не был перегружен длинной последовательностью шагов.</p></article>
+              </div>
+            </section>
+
+            <div class="source-block">
+              <strong>Официальная справка Stepik</strong>
+              <ul>
+                <li><a href="https://help.stepik.org/article/54789" target="_blank" rel="noopener noreferrer">Структура курса и её создание</a>.</li>
+                <li><a href="https://help.stepik.org/article/54788" target="_blank" rel="noopener noreferrer">Как создать урок и курс</a>.</li>
+                <li><a href="https://help.stepik.org/article/54718" target="_blank" rel="noopener noreferrer">Краткий гид для преподавателей по созданию курса</a>.</li>
+              </ul>
+            </div>
+            <p class="demo-disclaimer">Конструктор не создаёт курс на Stepik, не отправляет запросы к API и не сохраняет изменения после перезагрузки страницы.</p>
+          </div>
         </article>
       </section>
 
+      
+      <section class="page page-article" id="page-5-3" data-section="5" data-title="Итоговый тест" aria-labelledby="title-5-3">
+        <article class="article article-wide">
+          <div class="article-heading">
+            <p class="section-kicker"><span class="section-label">Практика и самопроверка</span></p>
+            <h1 id="title-5-3">Итоговый тест</h1>
+            <p class="article-lead">Проверь, насколько хорошо ты разобрался в устройстве Stepik, типах заданий, интеграциях и возможностях преподавателя. В тесте 10 вопросов с пояснениями.</p>
+          </div>
+          <div class="article-body final-test-content">
+            <div class="final-test-intro">
+              <div><strong>10</strong><span>вопросов</span></div>
+              <p>Выбери один правильный ответ. После проверки появится пояснение. Результат рассчитывается в браузере и не отправляется преподавателю.</p>
+            </div>
+            <section class="final-quiz-card" id="final-quiz" aria-labelledby="final-quiz-heading">
+              <div id="final-quiz-stage">
+                <div class="final-quiz-topline">
+                  <span id="final-quiz-count">Вопрос 1 из 10</span>
+                  <span id="final-quiz-score">Верных ответов: 0</span>
+                </div>
+                <div class="final-quiz-progress" role="progressbar" aria-label="Прогресс итогового теста" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="final-quiz-progress">
+                  <span id="final-quiz-progress-fill"></span>
+                </div>
+                <p class="final-quiz-kicker" id="final-quiz-topic">Основы Stepik</p>
+                <h2 id="final-quiz-heading">Вопрос теста</h2>
+                <div class="final-quiz-options" id="final-quiz-options" role="group" aria-label="Варианты ответа"></div>
+                <p class="final-quiz-feedback" id="final-quiz-feedback" role="status" aria-live="polite">Выбери вариант ответа.</p>
+                <div class="final-quiz-actions">
+                  <span>Один вариант ответа</span>
+                  <button class="demo-action-button" id="final-quiz-action" type="button" disabled>Проверить ответ</button>
+                </div>
+              </div>
+              <div class="final-quiz-result" id="final-quiz-result" hidden>
+                <p class="task-demo-kicker">Тест завершён</p>
+                <strong class="final-quiz-result-score" id="final-quiz-result-score">0 / 10</strong>
+                <h2 id="final-quiz-result-title">Результат</h2>
+                <p id="final-quiz-result-copy"></p>
+                <button class="demo-action-button" id="final-quiz-restart" type="button">Пройти ещё раз</button>
+              </div>
+            </section>
+            <div class="info-note">
+              <strong>Как интерпретировать результат.</strong>
+              <span>Тест предназначен для самопроверки, не является официальной сертификацией Stepik и не оценивает действия в аккаунте пользователя.</span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      
       <section class="page page-article" id="page-6-1" data-section="6" data-title="Словарь терминов" aria-labelledby="title-6-1">
-        <article class="article">
-          <div class="article-heading"><p class="section-kicker"><span class="section-label">Справочные материалы</span></p><h1 id="title-6-1">Словарь терминов</h1></div>
-          <p class="placeholder">Материал будет добавлен на следующем этапе разработки.</p>
+        <article class="article article-wide">
+          <div class="article-heading">
+            <p class="section-kicker"><span class="section-label">Справочные материалы</span></p>
+            <h1 id="title-6-1">Словарь терминов</h1>
+            <p class="article-lead">Ключевые понятия дистанционного обучения, структуры курсов и технических средств, которые встречаются в материале ресурса.</p>
+          </div>
+          <div class="article-body glossary-content">
+            <div class="glossary-toolbar">
+              <label for="glossary-search">Найти термин или описание</label>
+              <input id="glossary-search" type="search" placeholder="Например, API, модуль, автопроверка…" autocomplete="off">
+              <span id="glossary-count" role="status" aria-live="polite">Показаны все термины</span>
+            </div>
+            <div class="glossary-grid" id="glossary-list">
+              <article class="glossary-entry" data-glossary-term><span>А</span><h2>Автопроверка</h2><p>Автоматическое сопоставление ответа учащегося с правилами или эталоном, заданными автором задания. Может использоваться для выбора варианта, численного ответа или проверки программного решения.</p></article>
+              <article class="glossary-entry" data-glossary-term><span>А</span><h2>Аналитика обучения</h2><p>Сбор и анализ данных об активности и результатах учащихся: просмотрах материалов, попытках решения, прогрессе и завершении учебных элементов.</p></article>
+              <article class="glossary-entry" data-glossary-term><span>А</span><h2>API</h2><p>Программный интерфейс, через который одно приложение может запрашивать данные или выполнять предусмотренные операции в другой системе.</p></article>
+              <article class="glossary-entry" data-glossary-term><span>В</span><h2>Взаимное оценивание</h2><p>Способ проверки, при котором учащиеся оценивают работы друг друга по заранее заданным критериям. Конкретный сценарий зависит от настроек курса и типа задания.</p></article>
+              <article class="glossary-entry" data-glossary-term><span>В</span><h2>Внешняя проверяющая система (External Grader)</h2><p>Подключённый сервис, которому передаётся решение для проверки вне стандартного обработчика учебной платформы.</p></article>
+              <article class="glossary-entry" data-glossary-term><span>З</span><h2>Задача Парсона</h2><p>Интерактивное задание, в котором нужно расположить готовые фрагменты кода в правильном порядке и с корректными отступами.</p></article>
+              <article class="glossary-entry" data-glossary-term><span>И</span><h2>Интерактивный шаг</h2><p>Элемент урока, в котором учащийся выполняет действие: отвечает на вопрос, вводит данные, пишет программу или использует подключённый инструмент.</p></article>
+              <article class="glossary-entry" data-glossary-term><span>К</span><h2>Курс</h2><p>Совокупность учебного материала по общей теме. На Stepik содержание курса организуется в модули, уроки и шаги.</p></article>
+              <article class="glossary-entry" data-glossary-term><span>М</span><h2>Модуль</h2><p>Раздел курса, объединяющий несколько уроков. Модули помогают разделить программу на крупные логические части или недели обучения.</p></article>
+              <article class="glossary-entry" data-glossary-term><span>М</span><h2>MOOC</h2><p>Massive Open Online Course — массовый открытый онлайн-курс, рассчитанный на дистанционное обучение широкой аудитории через интернет.</p></article>
+              <article class="glossary-entry" data-glossary-term><span>О</span><h2>OAuth 2.0</h2><p>Протокол делегированной авторизации. Приложение получает ограниченный токен доступа вместо того, чтобы запрашивать и хранить пароль пользователя от сторонней платформы.</p></article>
+              <article class="glossary-entry" data-glossary-term><span>О</span><h2>Обратная связь</h2><p>Сообщение о результате действия учащегося: правильности ответа, найденной ошибке, набранных баллах или следующем шаге обучения.</p></article>
+              <article class="glossary-entry" data-glossary-term><span>П</span><h2>Практическое задание</h2><p>Задание, требующее применить знания: выбрать или ввести ответ, выполнить вычисление, сопоставить элементы, обработать данные или написать код.</p></article>
+              <article class="glossary-entry" data-glossary-term><span>П</span><h2>Прогресс обучения</h2><p>Сводное состояние прохождения учебных элементов. Может выражаться долей завершённых шагов, количеством баллов и другими показателями.</p></article>
+              <article class="glossary-entry" data-glossary-term><span>Р</span><h2>REST</h2><p>Архитектурный стиль построения сетевых интерфейсов. REST API обычно предоставляет ресурсы через HTTP-адреса и использует стандартные HTTP-методы.</p></article>
+              <article class="glossary-entry" data-glossary-term><span>С</span><h2>Свободный ответ</h2><p>Формат задания, в котором учащийся пишет развёрнутый текст. Такой ответ не сравнивается с единственной эталонной строкой и может требовать отдельной оценки.</p></article>
+              <article class="glossary-entry" data-glossary-term><span>С</span><h2>Система управления обучением (LMS)</h2><p>Программная среда для размещения учебного содержания, организации занятий и сопровождения обучающихся. Stepik относится к платформам электронного обучения.</p></article>
+              <article class="glossary-entry" data-glossary-term><span>С</span><h2>Stepik</h2><p>Образовательная платформа и конструктор онлайн-курсов с теоретическими материалами, практическими заданиями и инструментами для авторов и учащихся.</p></article>
+              <article class="glossary-entry" data-glossary-term><span>С</span><h2>SPOC</h2><p>Small Private Online Course — небольшой закрытый онлайн-курс для ограниченной группы участников, например учебной группы или сотрудников организации.</p></article>
+              <article class="glossary-entry" data-glossary-term><span>Ш</span><h2>Шаг</h2><p>Минимальный элемент урока на Stepik. Шаг может содержать теорию или практическое задание; в одном уроке может быть до 16 шагов.</p></article>
+              <article class="glossary-entry" data-glossary-term><span>Ш</span><h2>Шаг теории</h2><p>Учебный материал в форме текста, видео и связанных элементов. Он помогает объяснить тему до или после практического задания.</p></article>
+              <article class="glossary-entry" data-glossary-term><span>Ш</span><h2>Урок</h2><p>Набор образовательных материалов по одной теме, состоящий из шагов. Урок может быть включён в один или несколько курсов.</p></article>
+              <article class="glossary-entry" data-glossary-term><span>Ф</span><h2>Формат JSON</h2><p>Текстовый формат представления структурированных данных, часто используемый для обмена информацией между приложениями через API.</p></article>
+              <article class="glossary-entry" data-glossary-term><span>Ф</span><h2>iframe</h2><p>HTML-элемент, который позволяет встроить содержимое другой веб-страницы внутрь текущей страницы, если это разрешено настройками источника.</p></article>
+              <article class="glossary-entry" data-glossary-term><span>Ц</span><h2>Цифровой образовательный ресурс</h2><p>Электронный материал или сервис, который используется для передачи знаний, организации учебной деятельности или проверки результатов.</p></article>
+              <article class="glossary-entry" data-glossary-term><span>L</span><h2>LTI</h2><p>Learning Tools Interoperability — спецификация интеграции учебной платформы с внешними образовательными инструментами.</p></article>
+            </div>
+            <p class="glossary-empty" id="glossary-empty" hidden>По этому запросу ничего не найдено. Попробуй изменить формулировку или сократить запрос.</p>
+            <div class="info-note">
+              <strong>Как пользоваться словарём.</strong>
+              <span>Введи часть термина или слова из определения. Поиск выполняется по всему тексту карточек и не требует подключения к интернету.</span>
+            </div>
+          </div>
         </article>
       </section>
+
+      
       <section class="page page-article" id="page-6-2" data-section="6" data-title="Источники" aria-labelledby="title-6-2">
-        <article class="article">
-          <div class="article-heading"><p class="section-kicker"><span class="section-label">Справочные материалы</span></p><h1 id="title-6-2">Источники</h1></div>
-          <p class="placeholder">Материал будет добавлен на следующем этапе разработки.</p>
+        <article class="article article-wide">
+          <div class="article-heading">
+            <p class="section-kicker"><span class="section-label">Справочные материалы</span></p>
+            <h1 id="title-6-2">Источники</h1>
+            <p class="article-lead">Подборка первичных материалов, на которые опираются описания возможностей Stepik, примеры заданий и технические пояснения этого ресурса.</p>
+          </div>
+          <div class="article-body sources-content">
+            <div class="sources-intro">
+              <strong>Приоритет источников</strong>
+              <p>Для описания интерфейса и функций платформы в первую очередь использованы официальный сайт Stepik, его справочный центр и репозиторий API. Для общих веб-технологий приведены документация стандартов и справочные материалы разработчиков.</p>
+              <span>Дата обращения к электронным ресурсам: 10 декабря 2026 г.</span>
+            </div>
+
+            <section class="content-section">
+              <h2>1. Платформа Stepik и учебный процесс</h2>
+              <ol class="source-list">
+                <li><strong>Stepik.</strong> Образовательная платформа и каталог онлайн-курсов. <a href="https://stepik.org/" target="_blank" rel="noopener noreferrer">stepik.org</a>.</li>
+                <li><strong>Stepik Help Center.</strong> Общая информация о Stepik. <a href="https://help.stepik.org/article/54716" target="_blank" rel="noopener noreferrer">Открыть справочную статью</a>.</li>
+                <li><strong>Stepik Help Center.</strong> Структура курса и её создание: курс, модуль, урок и шаг. <a href="https://help.stepik.org/article/54789" target="_blank" rel="noopener noreferrer">Открыть справочную статью</a>.</li>
+                <li><strong>Stepik Help Center.</strong> Как создать урок и курс. <a href="https://help.stepik.org/article/54788" target="_blank" rel="noopener noreferrer">Открыть справочную статью</a>.</li>
+                <li><strong>Stepik Help Center.</strong> Виды шагов на Stepik. <a href="https://help.stepik.org/article/54792" target="_blank" rel="noopener noreferrer">Открыть справочную статью</a>.</li>
+                <li><strong>Stepik Help Center.</strong> Виды практических задач. <a href="https://help.stepik.org/article/54741" target="_blank" rel="noopener noreferrer">Открыть справочную статью</a>.</li>
+                <li><strong>Stepik Help Center.</strong> Практические задания и их использование в курсе. <a href="https://help.stepik.org/article/54796" target="_blank" rel="noopener noreferrer">Открыть справочную статью</a>.</li>
+                <li><strong>Stepik Help Center.</strong> Краткий гид для преподавателей по созданию курса. <a href="https://help.stepik.org/article/54718" target="_blank" rel="noopener noreferrer">Открыть справочную статью</a>.</li>
+                <li><strong>Stepik Help Center.</strong> Рекомендации для преподавателей. <a href="https://help.stepik.org/article/54719" target="_blank" rel="noopener noreferrer">Открыть справочную статью</a>.</li>
+                <li><strong>Stepik Help Center.</strong> Статистика по курсу. <a href="https://help.stepik.org/article/54814" target="_blank" rel="noopener noreferrer">Открыть справочную статью</a>.</li>
+                <li><strong>Stepik Help Center.</strong> Отчёты по курсам и урокам. <a href="https://help.stepik.org/article/54815" target="_blank" rel="noopener noreferrer">Открыть справочную статью</a>.</li>
+              </ol>
+            </section>
+
+            <section class="content-section">
+              <h2>2. Интеграция и программный интерфейс</h2>
+              <ol class="source-list">
+                <li><strong>Stepik Help Center.</strong> Работа с API. <a href="https://help.stepik.org/article/64188" target="_blank" rel="noopener noreferrer">Открыть справочную статью</a>.</li>
+                <li><strong>StepicOrg.</strong> Stepik-API: документация и примеры запросов. <a href="https://github.com/StepicOrg/Stepik-API" target="_blank" rel="noopener noreferrer">Репозиторий GitHub</a>.</li>
+                <li><strong>Stepik.</strong> Интерактивная документация API. <a href="https://stepik.org/api/docs/" target="_blank" rel="noopener noreferrer">Открыть API docs</a>.</li>
+                <li><strong>Stepik Help Center.</strong> Авторизация по протоколу OAuth 2. <a href="https://help.stepik.org/article/54730" target="_blank" rel="noopener noreferrer">Открыть справочную статью</a>.</li>
+                <li><strong>IMS Global Learning Consortium.</strong> Learning Tools Interoperability (LTI). <a href="https://www.imsglobal.org/activity/learning-tools-interoperability" target="_blank" rel="noopener noreferrer">Описание спецификации</a>.</li>
+                <li><strong>IETF.</strong> The OAuth 2.0 Authorization Framework, RFC 6749. <a href="https://datatracker.ietf.org/doc/html/rfc6749" target="_blank" rel="noopener noreferrer">Текст стандарта</a>.</li>
+              </ol>
+            </section>
+
+            <section class="content-section">
+              <h2>3. Технологии разработки веб-ресурса</h2>
+              <ol class="source-list">
+                <li><strong>WHATWG.</strong> HTML Living Standard. <a href="https://html.spec.whatwg.org/" target="_blank" rel="noopener noreferrer">Спецификация HTML</a>.</li>
+                <li><strong>MDN Web Docs.</strong> CSS: каскадные таблицы стилей. <a href="https://developer.mozilla.org/ru/docs/Web/CSS" target="_blank" rel="noopener noreferrer">Справочник CSS</a>.</li>
+                <li><strong>MDN Web Docs.</strong> JavaScript. <a href="https://developer.mozilla.org/ru/docs/Web/JavaScript" target="_blank" rel="noopener noreferrer">Справочник JavaScript</a>.</li>
+                <li><strong>Three.js.</strong> Документация библиотеки трёхмерной графики. <a href="https://threejs.org/docs/" target="_blank" rel="noopener noreferrer">Официальная документация</a>.</li>
+                <li><strong>Vanta.js.</strong> Библиотека фоновых WebGL-эффектов. <a href="https://www.vantajs.com/" target="_blank" rel="noopener noreferrer">Официальный сайт</a>.</li>
+                <li><strong>Onest.</strong> Гарнитура, используемая в интерфейсе. Локальные файлы шрифта и текст лицензии включены в репозиторий проекта.</li>
+              </ol>
+            </section>
+
+            <section class="content-section">
+              <h2>4. Примеры курсов</h2>
+              <p>Для раздела с примерами используются открытые страницы курсов Stepik. Числовые показатели карточек — снимок, зафиксированный 11 ноября 2026 года; значения на платформе могут меняться.</p>
+              <ol class="source-list">
+                <li><strong>«Поколение Python».</strong> <a href="https://stepik.org/course/58852" target="_blank" rel="noopener noreferrer">Страница курса</a>.</li>
+                <li><strong>«Добрый, добрый Python с Сергеем Балакиревым».</strong> <a href="https://stepik.org/course/100707" target="_blank" rel="noopener noreferrer">Страница курса</a>.</li>
+                <li><strong>«Python для анализа данных с нуля».</strong> <a href="https://stepik.org/course/300174" target="_blank" rel="noopener noreferrer">Страница курса</a>.</li>
+                <li><strong>«Практикум по математике и Python».</strong> <a href="https://stepik.org/course/3356" target="_blank" rel="noopener noreferrer">Страница курса</a>.</li>
+              </ol>
+            </section>
+
+            <div class="info-note">
+              <strong>Примечание об актуальности.</strong>
+              <span>Интерфейс Stepik, каталог курсов и справочные статьи могут обновляться. При использовании материала для реальной разработки сверяйся с текущей версией официальной документации и условиями доступа к функциям платформы.</span>
+            </div>
+          </div>
         </article>
       </section>
+
+      
       <section class="page page-article" id="page-6-3" data-section="6" data-title="О ресурсе" aria-labelledby="title-6-3">
-        <article class="article">
-          <div class="article-heading"><p class="section-kicker"><span class="section-label">Справочные материалы</span></p><h1 id="title-6-3">О ресурсе</h1></div>
-          <p class="placeholder">Материал будет добавлен на следующем этапе разработки.</p>
+        <article class="article article-wide">
+          <div class="article-heading">
+            <p class="section-kicker"><span class="section-label">Справочные материалы</span></p>
+            <h1 id="title-6-3">О ресурсе</h1>
+            <p class="article-lead">Сетевой мультимедийный информационно-образовательный ресурс, посвящённый платформе поддержки электронного обучения Stepik.</p>
+          </div>
+          <div class="article-body about-content">
+            <section class="content-section">
+              <h2>Назначение проекта</h2>
+              <p>Ресурс разработан как учебный материал для последовательного знакомства с Stepik. Он объясняет базовую терминологию платформы, показывает организацию учебного курса, рассматривает типы практических заданий, возможности преподавателя, способы интеграции и варианты использования аналитики.</p>
+              <p>Материал рассчитан на учащихся, начинающих авторов онлайн-курсов и пользователей, которым необходимо понять общие принципы электронного обучения и структуру Stepik без предварительного опыта администрирования платформы.</p>
+              <div class="about-mission-card">
+                <span>Цель</span>
+                <strong>Показать, как учебная информация, практика, обратная связь и аналитика объединяются в единую цифровую образовательную среду.</strong>
+              </div>
+            </section>
+
+            <section class="content-section">
+              <h2>Содержание ресурса</h2>
+              <div class="about-sections-grid">
+                <article><span>01</span><h3>Обзор</h3><p>Знакомство с Stepik и основными принципами работы платформы.</p></article>
+                <article><span>02</span><h3>Платформа</h3><p>История, сравнение с аналогами, интеграция и API.</p></article>
+                <article><span>03</span><h3>Курсы</h3><p>Конструирование курсов, статистика, аналитика и примеры программ.</p></article>
+                <article><span>04</span><h3>Задания</h3><p>Классификация практических задач и примеры интерактивной проверки.</p></article>
+                <article><span>05</span><h3>Практика</h3><p>Самопроверка типов заданий, конструирование учебной структуры и итоговый тест.</p></article>
+                <article><span>06</span><h3>Справка</h3><p>Словарь терминов, перечень источников и информация о самом проекте.</p></article>
+              </div>
+            </section>
+
+            <section class="content-section">
+              <h2>Возможности интерфейса</h2>
+              <div class="about-feature-list">
+                <article><span>Навигация</span><p>Шесть тематических разделов, иерархическая боковая панель, выпадающие меню и переходы по страницам.</p></article>
+                <article><span>Учебный материал</span><p>Текстовые пояснения, таблицы, карточки, схемы, временная шкала и ссылки на официальную справку.</p></article>
+                <article><span>Интерактив</span><p>Фильтрация учебных примеров, демонстрация типов заданий, локальные упражнения и тесты с пояснениями.</p></article>
+                <article><span>Мультимедиа</span><p>Анимированный сетевой фон главной страницы на основе Three.js и Vanta.NET с учётом системной настройки уменьшения анимации.</p></article>
+              </div>
+            </section>
+
+            <section class="content-section">
+              <h2>Технологическая основа</h2>
+              <div class="about-tech-grid">
+                <div><strong>HTML5</strong><span>Семантическая структура страниц и элементы управления.</span></div>
+                <div><strong>CSS3</strong><span>Сетка, адаптивная компоновка, визуальные состояния и анимации.</span></div>
+                <div><strong>JavaScript</strong><span>Маршрутизация, интерактивные компоненты и обработка ответов в браузере.</span></div>
+                <div><strong>Three.js + Vanta.NET</strong><span>Мультимедийный фон на титульном экране учебного ресурса.</span></div>
+                <div><strong>Onest</strong><span>Локально подключённая гарнитура пользовательского интерфейса.</span></div>
+                <div><strong>GitHub</strong><span>Хранение исходного кода и история разработки проекта.</span></div>
+              </div>
+            </section>
+
+            <section class="content-section">
+              <h2>Ограничения демонстрационной версии</h2>
+              <div class="about-limits">
+                <p>Ресурс является статическим клиентским приложением. Для его запуска достаточно открыть <code>index.html</code> в современном браузере; отдельный сервер, база данных и установка пакетов не требуются.</p>
+                <ul>
+                  <li>Регистрация, вход в аккаунт и реальные профили пользователей не реализованы.</li>
+                  <li>Демонстрационный конструктор не создаёт и не изменяет реальные курсы на Stepik.</li>
+                  <li>API Explorer показывает иллюстративные ответы и не отправляет запросы к API.</li>
+                  <li>Показатели на панели аналитики синтетические и не описывают реальных учащихся.</li>
+                  <li>Результаты тестов и временная структура конструктора хранятся только в текущем состоянии страницы и не передаются на сервер.</li>
+                  <li>Глобальный поиск по всему тексту ресурса не предусмотрен; поиск на странице словаря ограничен терминами этой страницы.</li>
+                </ul>
+              </div>
+            </section>
+
+            <section class="content-section">
+              <h2>Сведения о проекте</h2>
+              <div class="about-project-card">
+                <div><span>Образовательная организация</span><strong>Южный федеральный университет</strong><small>Институт компьютерных технологий и информационной безопасности</small></div>
+                <div><span>Тема</span><strong>«Платформа поддержки электронного обучения Stepik»</strong></div>
+                <div><span>Автор</span><strong>Помазуев Максим Дмитриевич</strong></div>
+                <div><span>Руководитель</span><strong>Бова В. В.</strong></div>
+                <div><span>Дисциплина</span><strong>«Разработка элементов поддержки мультимедиа и дистанционных технологий»</strong></div>
+              </div>
+            </section>
+
+            <div class="about-footer-note">
+              <strong>Продолжить изучение</strong>
+              <p>Для проверки терминов перейди в <a href="#page-6-1">словарь</a>, а список использованных материалов собран в разделе <a href="#page-6-2">«Источники»</a>.</p>
+            </div>
+          </div>
         </article>
       </section>
+
     </main>
 
     <footer class="page-footer" id="page-footer" hidden>
