@@ -82,48 +82,52 @@
                 </button>
               </div>
             </div>
-                      <div class="hero-mockup" aria-label="Пример интерфейса курса на Stepik">
-            <div class="mockup-window stepik-mockup">
-              <div class="stepik-mockup-topbar">
-                <div class="stepik-wordmark"><span class="stepik-mark">S</span><span>stepik</span></div>
-                <nav class="stepik-mockup-nav"><span>Каталог</span><span>Мои курсы</span><span>Преподавание</span></nav>
-                <span class="stepik-search">⌕</span>
-              </div>
-              <div class="stepik-mockup-content">
-                <aside class="stepik-course-aside">
-                  <div class="stepik-course-avatar">👩🏻‍💻</div>
-                  <h2 class="stepik-course-title">«Поколение Python»: курс для начинающих</h2>
-                  <div class="stepik-course-progress"><span></span></div>
-                  <p class="stepik-progress-caption">95% материалов пройдено</p>
-                  <p class="stepik-score-caption">2023/2049 баллов получено</p>
-                  <div class="stepik-continue">Продолжить</div>
-                  <nav class="stepik-course-nav"><span>Описание</span><span class="is-active">Содержание</span><span>Новости</span><span>Комментарии</span><span>Отзывы</span></nav>
-                  <div class="stepik-course-actions"><span>♡</span> Добавить в избранное</div>
-                  <div class="stepik-course-actions"><span>＋</span> Создать класс</div>
-                </aside>
-                <div class="stepik-syllabus">
-                  <section class="stepik-syllabus-section">
-                    <div class="stepik-syllabus-heading"><strong><span>2.</span> Ввод-вывод данных</strong><span class="stepik-section-progress"><i></i> 179/190</span></div>
-                    <div class="stepik-lesson-row"><span class="stepik-lesson-number">1</span><span class="stepik-lesson-title">2.1 Введение. Знакомство с Python</span><span class="stepik-lesson-stat">4</span></div>
-                    <div class="stepik-lesson-row"><span class="stepik-lesson-number">2</span><span class="stepik-lesson-title">2.2 Команды print и input</span><span class="stepik-lesson-stat">~27 мин</span></div>
-                    <div class="stepik-lesson-row"><span class="stepik-lesson-number">3</span><span class="stepik-lesson-title">2.3 Параметры sep и end</span><span class="stepik-lesson-stat">23</span></div>
-                    <div class="stepik-lesson-row"><span class="stepik-lesson-number">4</span><span class="stepik-lesson-title">2.4 Целочисленная арифметика. Часть 1</span><span class="stepik-lesson-stat">48</span></div>
-                    <div class="stepik-lesson-row"><span class="stepik-lesson-number">5</span><span class="stepik-lesson-title">2.5 Целочисленная арифметика. Часть 2</span><span class="stepik-lesson-stat">60</span></div>
-                  </section>
-                  <section class="stepik-syllabus-section">
-                    <div class="stepik-syllabus-heading"><strong><span>3.</span> Итоговая работа на ввод-вывод данных</strong><span class="stepik-section-progress"><i></i> 30/30</span></div>
-                    <p class="stepik-exam-note">Это экзамен на 240 минут.</p>
-                    <div class="stepik-lesson-row"><span class="stepik-lesson-number stepik-lesson-star">✱</span><span class="stepik-lesson-title">3.1 Часть 1</span><span class="stepik-lesson-stat">10</span></div>
-                    <div class="stepik-lesson-row"><span class="stepik-lesson-number stepik-lesson-star">✱</span><span class="stepik-lesson-title">3.2 Часть 2</span><span class="stepik-lesson-stat">20</span></div>
-                  </section>
-                  <section class="stepik-syllabus-section">
-                    <div class="stepik-syllabus-heading"><strong><span>4.</span> Условный оператор</strong><span class="stepik-section-progress"><i></i> 186/190</span></div>
-                    <div class="stepik-lesson-row"><span class="stepik-lesson-number">6</span><span class="stepik-lesson-title">4.1 Выбор варианта</span><span class="stepik-lesson-stat">55</span></div>
-                  </section>
+            <div class="hero-mockup" aria-label="Абстрактный макет интерфейса Stepik: шаблон курса и пример учебного задания">
+              <div class="mockup-window stepik-mockup">
+                <div class="stepik-mockup-topbar">
+                  <div class="stepik-wordmark"><span class="stepik-mark">S</span><span>stepik</span></div>
+                  <nav class="stepik-mockup-nav" aria-label="Навигация макета"><span>Каталог</span><span>Мои курсы</span><span>Преподавание</span></nav>
+                  <span class="stepik-search" aria-hidden="true">⌕</span>
+                </div>
+                <div class="stepik-mockup-content">
+                  <aside class="stepik-course-aside">
+                    <div class="stepik-course-avatar" aria-hidden="true">▤</div>
+                    <p class="stepik-template-label">Шаблон курса</p>
+                    <h2 class="stepik-course-title">Название курса</h2>
+                    <p class="stepik-progress-caption">Краткое описание учебной программы</p>
+                    <p class="stepik-score-caption">Автор: Имя автора</p>
+                    <div class="stepik-continue">Открыть курс</div>
+                    <nav class="stepik-course-nav" aria-label="Разделы курса">
+                      <span>Описание</span><span class="is-active">Содержание</span><span>Материалы</span><span>Отзывы</span>
+                    </nav>
+                    <div class="stepik-course-actions"><span>♡</span> Добавить в избранное</div>
+                    <div class="stepik-course-actions"><span>↗</span> Поделиться курсом</div>
+                  </aside>
+                  <div class="stepik-syllabus">
+                    <div class="stepik-syllabus-topline"><strong>Содержание курса</strong><span>Пример структуры</span></div>
+                    <section class="stepik-syllabus-section">
+                      <div class="stepik-syllabus-heading"><strong><span>1.</span> Модуль 1. Название модуля</strong><span class="stepik-section-progress">2 урока</span></div>
+                      <div class="stepik-lesson-row"><span class="stepik-lesson-number">1</span><span class="stepik-lesson-title">Урок 1. Название урока</span><span class="stepik-lesson-stat">Текст</span></div>
+                      <div class="stepik-lesson-row"><span class="stepik-lesson-number">2</span><span class="stepik-lesson-title">Урок 2. Название урока</span><span class="stepik-lesson-stat">Видео</span></div>
+                    </section>
+                    <section class="stepik-syllabus-section">
+                      <div class="stepik-syllabus-heading"><strong><span>2.</span> Модуль 2. Практика</strong><span class="stepik-section-progress">2 урока</span></div>
+                      <div class="stepik-lesson-row"><span class="stepik-lesson-number">3</span><span class="stepik-lesson-title">Урок 3. Практическая работа</span><span class="stepik-lesson-stat">Практика</span></div>
+                      <div class="stepik-lesson-row"><span class="stepik-lesson-number">4</span><span class="stepik-lesson-title">Урок 4. Итоговая проверка</span><span class="stepik-lesson-stat">Тест</span></div>
+                    </section>
+                    <section class="stepik-task-preview" aria-label="Пример учебного задания">
+                      <div class="stepik-task-preview-top"><span>Урок 3 · Шаг 1</span><span class="stepik-task-type">Тест</span></div>
+                      <strong class="stepik-task-title">Задание 1. Название задания</strong>
+                      <p class="stepik-task-question">Здесь отображается формулировка вопроса или условие задания.</p>
+                      <div class="stepik-task-options">
+                        <span class="stepik-task-option">Вариант ответа 1</span>
+                        <span class="stepik-task-option">Вариант ответа 2</span>
+                      </div>
+                    </section>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
           </div>
         </div>
       </section>

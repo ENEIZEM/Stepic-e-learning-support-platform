@@ -1649,7 +1649,7 @@ body { font-size: 17px; line-height: 1.7; }
 .section-kicker .section-number { flex: 0 0 auto; color: var(--accent-dark); font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; }
 .section-kicker .section-label { display: block; flex: initial; min-height: 0; padding: 0; border: 0; border-radius: 0; background: transparent; color: #454153; font-size: 14px; font-weight: 620; letter-spacing: 0; }
 
-/* Course page mockup follows the supplied Stepik contents screenshot. */
+/* Neutral Stepik platform mockup: generic course structure and sample task. */
 .hero-mockup { min-width: 0; padding: .25rem 0; align-items: center; justify-content: flex-end; }
 .mockup-window.stepik-mockup { display: flex; flex-direction: column; width: 100%; max-width: 560px; height: min(548px,calc(100svh - 112px)); min-height: 450px; overflow: hidden; border: 1px solid #d5d5d5; border-radius: 5px; background: #fff; box-shadow: 0 24px 58px rgba(0,0,0,.34); color: #252525; font-family: Arial,Helvetica,sans-serif; letter-spacing: 0; line-height: 1.35; }
 .stepik-mockup-topbar { display: flex; flex: 0 0 36px; align-items: center; gap: 15px; min-width: 0; padding: 0 11px; background: #171717; color: #f4f4f4; }
@@ -4536,3 +4536,81 @@ body.sidebar-open { overflow: auto; }
    Keep this rule last so page layout styles cannot accidentally reveal every article. */
 #page-container > .page { display: none; }
 #page-container > .page.is-active { display: block; }
+
+
+/* Generic course and task elements in the landing-page platform mockup. */
+.stepik-template-label {
+  margin: 0 0 5px;
+  color: #777;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+.stepik-syllabus-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 9px 9px;
+  border-bottom: 1px solid #e5e5e5;
+  color: #333;
+}
+.stepik-syllabus-topline strong {
+  font-size: 11px;
+  font-weight: 700;
+}
+.stepik-syllabus-topline span {
+  color: #888;
+  font-size: 7px;
+  white-space: nowrap;
+}
+.stepik-task-preview {
+  margin: 0 8px 10px;
+  padding: 9px;
+  border: 1px solid #e3e3e3;
+  border-radius: 4px;
+  background: #fbfbfb;
+}
+.stepik-task-preview-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+  color: #777;
+  font-size: 7px;
+}
+.stepik-task-type {
+  padding: 3px 6px;
+  border-radius: 3px;
+  background: #eef5ee;
+  color: #43834b;
+  font-weight: 700;
+}
+.stepik-task-title {
+  display: block;
+  margin-bottom: 4px;
+  color: #333;
+  font-size: 9px;
+}
+.stepik-task-question {
+  margin: 0 0 7px;
+  color: #666;
+  font-size: 8px;
+  line-height: 1.4;
+}
+.stepik-task-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+}
+.stepik-task-option {
+  min-width: 0;
+  padding: 5px 6px;
+  border: 1px solid #e1e1e1;
+  border-radius: 3px;
+  background: #fff;
+  color: #626262;
+  font-size: 7px;
+}
