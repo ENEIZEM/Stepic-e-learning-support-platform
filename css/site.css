@@ -3765,7 +3765,8 @@ body.sidebar-open { overflow: auto; }
 /* The sidebar occupies the left rail; the article is centered in the remaining
    symmetric layout area, leaving at least 24px more than the panel width. */
 @media (min-width: 1181px) {
-  .page-article {
+  /* .page-article.is-active has higher specificity than .page-article. */
+  .page-article.is-active {
     display: grid;
     grid-template-columns:
       minmax(var(--sidebar-content-clearance), 1fr)
