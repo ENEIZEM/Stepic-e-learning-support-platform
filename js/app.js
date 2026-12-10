@@ -1439,9 +1439,9 @@
   if (exampleCodeCheck) {
     exampleCodeCheck.addEventListener("click", () => {
       const source = document.getElementById("example-code-answer")?.value || "";
-      const normalized = source.replace(/\\s+/g, "").toLowerCase();
-      const hasFunction = /defsquare\\([a-z_]\\w*\\):/.test(normalized);
-      const hasReturn = /return[a-z_]\\w*\\*[a-z_]\\w*/.test(normalized);
+      const normalized = source.replace(/\s+/g, "").toLowerCase();
+      const hasFunction = /defsquare\([a-z_]\w*\):/.test(normalized);
+      const hasReturn = /return[a-z_]\w*\*[a-z_]\w*/.test(normalized);
       const correct = hasFunction && hasReturn;
       setExampleFeedback(
         document.getElementById("example-code-feedback"),
@@ -1631,15 +1631,16 @@
   if (builderLoadExample) {
     builderLoadExample.addEventListener("click", () => {
       builderItems = [
-        { id: "builder-" + builderIdCounter++, type: "module", title: "Знакомство с Python", parentId: "course" },
-        { id: "builder-" + builderIdCounter++, type: "lesson", title: "Установка и первая программа", parentId: "builder-" + (builderIdCounter - 1) },
-        { id: "builder-" + builderIdCounter++, type: "step", title: "Теория: что такое Python", parentId: "builder-" + (builderIdCounter - 1) },
-        { id: "builder-" + builderIdCounter++, type: "step", title: "Практика: функция print()", parentId: "builder-" + (builderIdCounter - 2) },
-        { id: "builder-" + builderIdCounter++, type: "module", title: "Переменные и ввод данных", parentId: "course" },
-        { id: "builder-" + builderIdCounter++, type: "lesson", title: "Переменные и типы данных", parentId: "builder-" + (builderIdCounter - 1) },
-        { id: "builder-" + builderIdCounter++, type: "step", title: "Теория: переменные", parentId: "builder-" + (builderIdCounter - 1) },
-        { id: "builder-" + builderIdCounter++, type: "step", title: "Тест: выбор типа данных", parentId: "builder-" + (builderIdCounter - 2) }
+        { id: "builder-1", type: "module", title: "Знакомство с Python", parentId: "course" },
+        { id: "builder-2", type: "lesson", title: "Установка и первая программа", parentId: "builder-1" },
+        { id: "builder-3", type: "step", title: "Теория: что такое Python", parentId: "builder-2" },
+        { id: "builder-4", type: "step", title: "Практика: функция print()", parentId: "builder-2" },
+        { id: "builder-5", type: "module", title: "Переменные и ввод данных", parentId: "course" },
+        { id: "builder-6", type: "lesson", title: "Переменные и типы данных", parentId: "builder-5" },
+        { id: "builder-7", type: "step", title: "Теория: переменные", parentId: "builder-6" },
+        { id: "builder-8", type: "step", title: "Тест: выбор типа данных", parentId: "builder-6" }
       ];
+      builderIdCounter = 9;
       renderBuilder();
       setBuilderMessage("Пример структуры добавлен. Его можно изменять и дополнять.", true);
     });
