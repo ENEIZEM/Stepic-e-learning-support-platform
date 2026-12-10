@@ -82,50 +82,84 @@
                 </button>
               </div>
             </div>
-            <div class="hero-mockup" aria-label="Абстрактный макет интерфейса Stepik: шаблон курса и пример учебного задания">
-              <div class="mockup-window stepik-mockup">
-                <div class="stepik-mockup-topbar">
-                  <div class="stepik-wordmark"><span class="stepik-mark">S</span><span>stepik</span></div>
-                  <nav class="stepik-mockup-nav" aria-label="Навигация макета"><span>Каталог</span><span>Мои курсы</span><span>Преподавание</span></nav>
-                  <span class="stepik-search" aria-hidden="true">⌕</span>
+                        <div class="hero-mockup" aria-label="Аннотированная реконструкция интерфейса каталога Stepik">
+              <div class="stepik-live-tour">
+                <div class="stepik-tour-heading">
+                  <div><p class="stepik-tour-eyebrow">ЗНАКОМСТВО С ПЛАТФОРМОЙ</p><span class="stepik-tour-title">Как устроен Stepik</span></div>
+                  <span class="stepik-tour-address"><i aria-hidden="true"></i> stepik.org / catalog</span>
                 </div>
-                <div class="stepik-mockup-content">
-                  <aside class="stepik-course-aside">
-                    <div class="stepik-course-avatar" aria-hidden="true">▤</div>
-                    <p class="stepik-template-label">Шаблон курса</p>
-                    <h2 class="stepik-course-title">Название курса</h2>
-                    <p class="stepik-progress-caption">Краткое описание учебной программы</p>
-                    <p class="stepik-score-caption">Автор: Имя автора</p>
-                    <div class="stepik-continue">Открыть курс</div>
-                    <nav class="stepik-course-nav" aria-label="Разделы курса">
-                      <span>Описание</span><span class="is-active">Содержание</span><span>Материалы</span><span>Отзывы</span>
-                    </nav>
-                    <div class="stepik-course-actions"><span>♡</span> Добавить в избранное</div>
-                    <div class="stepik-course-actions"><span>↗</span> Поделиться курсом</div>
-                  </aside>
-                  <div class="stepik-syllabus">
-                    <div class="stepik-syllabus-topline"><strong>Содержание курса</strong><span>Пример структуры</span></div>
-                    <section class="stepik-syllabus-section">
-                      <div class="stepik-syllabus-heading"><strong><span>1.</span> Модуль 1. Название модуля</strong><span class="stepik-section-progress">2 урока</span></div>
-                      <div class="stepik-lesson-row"><span class="stepik-lesson-number">1</span><span class="stepik-lesson-title">Урок 1. Название урока</span><span class="stepik-lesson-stat">Текст</span></div>
-                      <div class="stepik-lesson-row"><span class="stepik-lesson-number">2</span><span class="stepik-lesson-title">Урок 2. Название урока</span><span class="stepik-lesson-stat">Видео</span></div>
-                    </section>
-                    <section class="stepik-syllabus-section">
-                      <div class="stepik-syllabus-heading"><strong><span>2.</span> Модуль 2. Практика</strong><span class="stepik-section-progress">2 урока</span></div>
-                      <div class="stepik-lesson-row"><span class="stepik-lesson-number">3</span><span class="stepik-lesson-title">Урок 3. Практическая работа</span><span class="stepik-lesson-stat">Практика</span></div>
-                      <div class="stepik-lesson-row"><span class="stepik-lesson-number">4</span><span class="stepik-lesson-title">Урок 4. Итоговая проверка</span><span class="stepik-lesson-stat">Тест</span></div>
-                    </section>
-                    <section class="stepik-task-preview" aria-label="Пример учебного задания">
-                      <div class="stepik-task-preview-top"><span>Урок 3 · Шаг 1</span><span class="stepik-task-type">Тест</span></div>
-                      <strong class="stepik-task-title">Задание 1. Название задания</strong>
-                      <p class="stepik-task-question">Здесь отображается формулировка вопроса или условие задания.</p>
-                      <div class="stepik-task-options">
-                        <span class="stepik-task-option">Вариант ответа 1</span>
-                        <span class="stepik-task-option">Вариант ответа 2</span>
+                <div class="stepik-tour-layout">
+                  <div class="stepik-browser-window" aria-label="Демонстрационное представление каталога курсов Stepik">
+                    <div class="stepik-browser-chrome">
+                      <span class="stepik-browser-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                      <span class="stepik-browser-url">stepik.org/catalog</span><span class="stepik-browser-menu" aria-hidden="true">•••</span>
+                    </div>
+                    <header class="stepik-screen-header">
+                      <span class="stepik-screen-logo">stepik</span>
+                      <nav class="stepik-screen-nav" aria-label="Разделы Stepik">
+                        <span class="is-current">Каталог</span><span>Моё обучение</span><span>Преподавание</span>
+                      </nav>
+                      <span class="stepik-screen-profile" title="Вход и профиль пользователя" aria-label="Вход и профиль пользователя">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.2"></circle><path d="M5.5 20c.5-3.7 2.8-5.7 6.5-5.7s6 2 6.5 5.7"></path></svg>
+                      </span>
+                    </header>
+                    <main class="stepik-catalog-surface">
+                      <div class="stepik-catalog-heading">
+                        <div><p>Обучение онлайн</p><h2>Онлайн-курсы</h2></div>
+                        <span class="stepik-catalog-sort">Подобрать курс <b>⌄</b></span>
                       </div>
-                    </section>
+                      <div class="stepik-catalog-search"><span aria-hidden="true">⌕</span><span>Название курса, автор или предмет</span></div>
+                      <div class="stepik-catalog-filters" aria-label="Примеры фильтров каталога">
+                        <span class="stepik-filter-select">На любом языке <b>⌄</b></span>
+                        <span class="stepik-filter-check"><i></i> С сертификатами</span>
+                        <span class="stepik-filter-check"><i></i> Бесплатные</span>
+                        <span class="stepik-filter-submit">Искать</span>
+                      </div>
+                      <div class="stepik-catalog-tabs">
+                        <span class="is-selected">В тренде</span><span>Новые курсы</span><span>Курсы с поддержкой</span>
+                      </div>
+                      <div class="stepik-live-course-grid">
+                        <article class="stepik-live-course">
+                          <div class="stepik-live-cover stepik-cover-llm" aria-hidden="true"><span>AI</span><i>✳</i></div>
+                          <div class="stepik-live-course-copy">
+                            <h3><a href="https://stepik.org/course/295869/promo" target="_blank" rel="noopener noreferrer">LLM для Python-разработчиков: для продвинутых</a></h3>
+                            <p>Станислав Попов</p>
+                            <div class="stepik-live-course-meta"><span>★ 5,0</span><span>91 учащийся</span><span>2 ч</span></div>
+                            <strong>3 990 ₽</strong>
+                          </div>
+                        </article>
+                        <article class="stepik-live-course">
+                          <div class="stepik-live-cover stepik-cover-monitor" aria-hidden="true"><span>↗</span><i>●</i></div>
+                          <div class="stepik-live-course-copy">
+                            <h3><a href="https://stepik.org/course/279622/promo" target="_blank" rel="noopener noreferrer">Zabbix &amp; Grafana — Мониторинг IT инфраструктуры</a></h3>
+                            <p>Сети для всех</p>
+                            <div class="stepik-live-course-meta"><span>★ 4,8</span><span>288 учащихся</span><span>10 ч</span></div>
+                            <strong>1 900 ₽</strong>
+                          </div>
+                        </article>
+                      </div>
+                      <div class="stepik-catalog-more">Смотреть каталог <span>↗</span></div>
+                    </main>
+                    <span class="stepik-hotspot stepik-hotspot-1" aria-hidden="true">1</span>
+                    <span class="stepik-hotspot stepik-hotspot-2" aria-hidden="true">2</span>
+                    <span class="stepik-hotspot stepik-hotspot-3" aria-hidden="true">3</span>
+                    <span class="stepik-hotspot stepik-hotspot-4" aria-hidden="true">4</span>
                   </div>
+                  <svg class="stepik-tour-arrows" viewBox="0 0 620 376" preserveAspectRatio="none" aria-hidden="true">
+                    <defs><marker id="stepik-tour-arrowhead" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0 L6 3.5 L0 7" fill="none" stroke="#75c488" stroke-width="1.3"></path></marker></defs>
+                    <path d="M 438 62 C 404 62, 382 53, 296 53" marker-end="url(#stepik-tour-arrowhead)"></path>
+                    <path d="M 438 146 C 405 146, 385 137, 310 137" marker-end="url(#stepik-tour-arrowhead)"></path>
+                    <path d="M 438 230 C 401 230, 388 190, 300 180" marker-end="url(#stepik-tour-arrowhead)"></path>
+                    <path d="M 438 314 C 395 314, 370 292, 160 286" marker-end="url(#stepik-tour-arrowhead)"></path>
+                  </svg>
+                  <aside class="stepik-tour-notes" aria-label="Пояснения к интерфейсу Stepik">
+                    <div class="stepik-tour-note"><span class="stepik-note-number">01</span><div><strong>Навигация и профиль</strong><p>Каталог, ваше обучение, инструменты преподавателя и личный аккаунт.</p></div></div>
+                    <div class="stepik-tour-note"><span class="stepik-note-number">02</span><div><strong>Поиск курсов</strong><p>Ищите по названию, автору или интересующей теме.</p></div></div>
+                    <div class="stepik-tour-note"><span class="stepik-note-number">03</span><div><strong>Фильтры и подборки</strong><p>Выбирайте язык, бесплатные курсы, сертификаты и тематические витрины.</p></div></div>
+                    <div class="stepik-tour-note"><span class="stepik-note-number">04</span><div><strong>Карточки курсов</strong><p>Смотрите автора, рейтинг, длительность, стоимость и переходите к описанию.</p></div></div>
+                  </aside>
                 </div>
+                <p class="stepik-tour-caption">Учебная реконструкция интерфейса по <a href="https://stepik.org/catalog?lang=ru" target="_blank" rel="noopener noreferrer">официальному каталогу Stepik</a>. Названия курсов и показатели карточек сверены 10.12.2026 и могут изменяться.</p>
               </div>
             </div>
           </div>
