@@ -3696,7 +3696,6 @@ body.sidebar-open { overflow: auto; }
   scrollbar-gutter: stable both-edges;
 }
 .page-article {
-  display: block;
   padding-inline: 0;
 }
 .page-article > .article,
@@ -3806,7 +3805,6 @@ body.sidebar-open { overflow: auto; }
 @media (max-width: 760px) {
   #page-container { scrollbar-gutter: stable; }
   .page-article {
-    display: block;
     padding-inline: 0;
   }
   .page-article > .article,
@@ -4533,3 +4531,8 @@ body.sidebar-open { overflow: auto; }
   .final-quiz-option { font-size: 12px; }
   .about-mission-card { padding: 16px; }
 }
+
+/* Route visibility invariant: only the current route is displayed.
+   Keep this rule last so page layout styles cannot accidentally reveal every article. */
+#page-container > .page { display: none; }
+#page-container > .page.is-active { display: block; }

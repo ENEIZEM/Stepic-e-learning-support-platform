@@ -146,6 +146,7 @@
         link.className = "nav-dropdown-link";
         link.href = "#" + page.id;
         link.dataset.pageId = page.id;
+        link.setAttribute("aria-label", getPageNumber(page) + " " + page.dataset.title);
 
         const index = document.createElement("span");
         index.className = "nav-dropdown-index";
@@ -233,11 +234,18 @@
   }
 
   function navigateTo(id) {
-    if (!pageIds.has(id)) id = "page-1-1";
-    if (window.location.hash === "#" + id) {
-      renderPage(id);
+    const pageId = String(id || "").replace(/^#/, "");
+    if (!pageIds.has(pageId)) {
+      console.warn("Unknown Stepic page route:", pageId);
+      return;
+    }
+
+    const nextHash = "#" + pageId;
+    if (window.location.hash === nextHash) {
+      renderPage(pageId);
     } else {
-      window.location.hash = id;
+      // The hashchange listener performs the route render and preserves browser history.
+      window.location.hash = pageId;
     }
     document.getElementById("page-container").scrollTo({ top: 0, behavior: "smooth" });
   }
